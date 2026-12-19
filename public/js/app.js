@@ -9,15 +9,17 @@ import { Store, b64e, b64d } from './store.js';
 import { parseRows, uniqueNames, BULK_MAX } from './bulk.js';
 import { canvasToPdf } from './pdf.js';
 
+import { setupStudio, updateTypes, updateStatus } from './studio.js';
+const studio = document.documentElement.classList.contains('qrf-home');
 const $ = (id) => document.getElementById(id);
-const SAMPLE = 'https://qrforge.app';
+const SAMPLE = studio ? 'https://qrforge.co.in/' : 'https://qrforge.app';
 const STYLE_IDS = ['fg', 'bg', 'dots', 'corner', 'tstyle', 'c2', 'size', 'lsize', 'lpad'];
 
 /* ------------------------------ state ------------------------------ */
 let curType = document.body.dataset.type || 'url';
 const values = {};                       // values[typeId][fieldId]
 let logo = null, palette = [], mainIdx = 0, logoRound = false;
-let templateId = null;
+let templateId = studio ? 'classic' : null;
 let autoMode = false, repairs = 0;       // auto-repair only runs for designs the app generated itself
 let touched = false;
 let dyn = { on: false, link: null };
@@ -178,6 +180,7 @@ function setType(id, { skipRender = false } = {}) {
     const on = b.dataset.type === curType;
     b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on));
   }
+  if (studio) updateTypes(curType);
   $('typePanel').hidden = curType === 'bulk';
   $('bulkPanel').hidden = curType !== 'bulk';
   if (curType !== 'url' && dyn.on) dyn = { on: false, link: null };
@@ -229,13 +232,18 @@ function syncLabels() {
   $('logoOpts').hidden = !logo;
   $('c2').disabled = $('tstyle').value === 'solid';
   $('fcolor').disabled = $('fauto').checked;
-  for (const b of $('templates').children) b.classList.toggle('sel', b.dataset.id === templateId);
+  for (const b of $('templates').children) {
+    const selected = b.dataset.id === templateId;
+    b.classList.toggle('sel', selected);
+    b.setAttribute('aria-pressed', String(selected));
+  }
 }
 
 async function doRender(my) {
   if (!qr) return;
   const data = currentData();
   const have = !!data;
+  if (studio) updateStatus(have && curType !== 'bulk', curType);
   const vals = values[curType] || {};
   const hint = curType === 'bulk' ? '' : (typeById(curType).check?.(vals) || '');
   $('err').textContent = hint || (!have && touched && curType !== 'bulk' ? t('msg.empty', 'Enter some content to generate a QR code.') : '');
@@ -273,7 +281,7 @@ async function doRender(my) {
 
 async function scanCheck(expected, bmp, my) {
   const el_ = $('scan');
-  if (!expected || typeof window.jsQR !== 'function') { el_.className = 'scan'; return; }
+  if (!expected || typeof window.jsQR !== 'function') { el_.className = 'scan'; el_.textContent = ''; return; }
   const s = Math.min(bmp.width, 640);
   const cv = document.createElement('canvas'); cv.width = cv.height = s;
   const ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -386,7 +394,7 @@ async function loadLogo(file) {
 /* ------------------------------ templates ------------------------------ */
 function buildTemplates() {
   for (const tp of TEMPLATES) {
-    const b = el('button', 'tpl'); b.type = 'button'; b.dataset.id = tp.id;
+    const b = el('button', 'tpl'); b.type = 'button'; b.dataset.id = tp.id; b.setAttribute('aria-label', tp.name);
     const th = el('div', 'thumb'); b.append(th, el('span', '', tp.name));
     if (window.QRCodeStyling) {
       const grad = tp.tstyle === 'gradient' ? { type: 'linear', rotation: Math.PI / 4, colorStops: [{ offset: 0, color: tp.fg }, { offset: 1, color: tp.c2 }] } : null;
@@ -759,6 +767,7 @@ function init() {
     qr.append($('qrHost'));
   } else setStatus('The QR library could not be loaded. Check your connection and reload the page.');
   buildTemplates(); wire();
+  if (studio) setupStudio();
 
   const hashMatch = /^#d=(.+)$/.exec(location.hash);
   const shared = hashMatch ? b64d(hashMatch[1]) : null;

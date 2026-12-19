@@ -1,6 +1,10 @@
 // Tiny i18n layer. English lives in the HTML itself; other languages are overlays keyed by data-i18n.
 const DICT = {
   hi: {
+    'studio.title': 'अपना <em>QR कोड</em> बनाएँ', 'studio.desc': 'लोगो और अपने ब्रांड के रंग जोड़ें, फिर मुफ़्त डाउनलोड करें।',
+    'studio.content': 'कॉन्टेंट का प्रकार', 'studio.styles': 'टेम्पलेट', 'studio.live': 'लाइव प्रीव्यू', 'studio.faq': 'सवाल',
+    'studio.more': 'और', 'studio.design': 'रंग और आकार', 'studio.dynamic': 'डायनामिक QR', 'studio.sample': 'नमूना QR कोड',
+    'studio.link': 'लिंक कॉपी करें', 'studio.back': 'प्रीव्यू देखें', 'studio.preview': 'प्रीव्यू', 'studio.generator': 'जनरेटर',
     'nav.how': 'यह कैसे काम करता है', 'nav.features': 'सुविधाएँ', 'nav.signin': 'साइन इन', 'nav.start': 'मुफ़्त शुरू करें',
     'hero.h1': 'मुफ़्त ऑनलाइन QR कोड जनरेटर', 'hero.sub': 'सेकंडों में अपना कस्टम QR कोड बनाएँ। उसे अपने ब्रांड लोगो से मिलाएँ और PNG, JPG, WebP, SVG या PDF में डाउनलोड करें।',
     'chip.free': 'मुफ़्त', 'chip.nosignup': 'साइन-अप नहीं', 'chip.brand': 'लोगो और ब्रांड रंग', 'chip.private': 'निजी, आपके ब्राउज़र में',

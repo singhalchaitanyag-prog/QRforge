@@ -2,8 +2,8 @@
 export const HOME = {
   title: 'Free QR Code Generator with Logo, Dynamic Codes & Analytics | QRForge',
   description: 'Create free QR codes in your browser. Add your logo, match brand colors, scan-test automatically, and download PNG, SVG or print-ready PDF.',
-  h1: 'Free online QR code generator',
-  sub: 'Create a custom QR code in seconds. Match it to your brand logo, then download it as PNG, JPG, WebP, SVG or PDF.',
+  h1: 'Create your QR code',
+  sub: 'Add your logo, match your brand colors, and download for free.',
   faq: [
     ['Do the QR codes expire?', 'Static QR codes never expire. They store your data directly in the pattern, so they work for as long as the content (like a website) exists. Dynamic codes work while your account and the link are active.'],
     ['Is it really free?', 'Yes. Creating, customizing and downloading static QR codes is free, with no watermark and no sign-up.'],

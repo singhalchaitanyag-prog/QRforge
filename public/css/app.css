@@ -220,6 +220,7 @@ details[open] > summary::after { content: "–"; }
 .fcard p { margin: 0; color: var(--muted); }
 .usecases { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
 .usecases a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; font-weight: 600; transition: border-color .15s, transform .15s; }
+body:not([data-landing]) .usecases > a[href="/google-review-qr-code-generator"] { display: none; }
 .usecases a:hover { border-color: var(--brand); transform: translateY(-2px); }
 .usecases a small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; }
 .faq { max-width: 780px; margin: 0 auto; }
